@@ -7,7 +7,7 @@ export default function Sidebar() {
             <h5>Menu</h5>
             <ul className="list-unstyled">
                 <li><Link to="/">Home</Link></li>
-                <li><Link to="/produtos">Produtos</Link></li>
+                <li><Link to="/products">Produtos</Link></li>
             </ul>
         </div>
     );

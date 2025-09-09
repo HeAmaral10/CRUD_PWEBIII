@@ -27,10 +27,11 @@ export default function ProductForm() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const productData = { ...product, preco: parseFloat(product.preco) };
         if (id) {
-            await api.put(`/products/${id}`, product);
+            await api.put(`/products/${id}`, productData);
         } else {
-            await api.post('/products', product);
+            await api.post('/products', productData);
         }
         navigate('/products');
     };

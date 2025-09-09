@@ -9,7 +9,9 @@ export default function Dashboard() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        api.get("/products").then(res => setTotal(res.data.length));
+        api.get("/products")
+            .then(res => setTotal(res.data.length))
+            .catch(err => console.error("Erro ao carregar produtos:", err));
     }, []);
 
     return (
