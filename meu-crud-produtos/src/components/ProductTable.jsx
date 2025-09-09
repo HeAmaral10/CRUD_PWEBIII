@@ -1,35 +1,21 @@
-import React, { useEffect, useState } from "react";
-import api from "../services/api";
+import React, { useEffect } from "react";
 import $ from "jquery";
 import "datatables.net";
 import { Button } from "react-bootstrap";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
-export default function ProductTable() {
-  const [products, setProducts] = useState([]);
+export default function ProductTable({ products, onDelete }) {
   const navigate = useNavigate();
 
-  const loadProducts = async () => {
-    const res = await api.get("/products");
-    setProducts(res.data);
-
-    if ($.fn.dataTable.isDataTable("#productsTable")) {
-      $("#productsTable").DataTable().destroy();
-    }
-    $("#productsTable").DataTable();
-  };
-
   useEffect(() => {
-    loadProducts();
-  }, []);
-
-  const deleteProduct = async (id) => {
-    if (window.confirm("Deseja deletar este produto?")) {
-      await api.delete(`/products/${id}`);
-      loadProducts();
+    if (products.length > 0) {
+      if ($.fn.dataTable.isDataTable("#productsTable")) {
+        $("#productsTable").DataTable().destroy();
+      }
+      $("#productsTable").DataTable();
     }
-  };
+  }, [products]);
 
   return (
     <div className="mt-4">
@@ -66,7 +52,7 @@ export default function ProductTable() {
                 <Button
                   variant="danger"
                   size="sm"
-                  onClick={() => deleteProduct(p.id)}
+                  onClick={() => onDelete(p.id)}
                 >
                   <FaTrash />
                 </Button>
@@ -75,6 +61,7 @@ export default function ProductTable() {
           ))}
         </tbody>
       </table>
+      {products.length === 0 && <p className="text-muted">Nenhum produto encontrado.</p>}
     </div>
   );
 }

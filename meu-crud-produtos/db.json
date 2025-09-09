@@ -1,20 +1,12 @@
 {
   "products": [
     {
-      "id": 1,
-      "nome": "Notebook",
+      "id": "1",
+      "nome": "Notebook Asus",
       "preco": 3500,
       "ativo": true,
       "data_criacao": "2023-10-01",
       "data_atualizacao": "2023-10-04"
-    },
-    {
-      "id": "039f",
-      "nome": "Leo Guerra",
-      "preco": 100000000,
-      "ativo": true,
-      "data_criacao": "2025-09-09",
-      "data_atualizacao": "2025-09-09"
     }
   ]
 }
